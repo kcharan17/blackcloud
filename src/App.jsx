@@ -363,7 +363,7 @@ export default function App() {
   const [streamText, setStreamText] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
   const [error, setError] = useState(null);
-  const [sidebarOpen, setSidebar] = useState(true);
+  const [sidebarOpen, setSidebar] = useState(window.innerWidth > 600);
   const [showSettings, setShowSettings] = useState(false);
   const [showExport, setShowExport] = useState(false);
   const [copyAllDone, setCopyAllDone] = useState(false);
