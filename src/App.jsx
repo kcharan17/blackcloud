@@ -511,7 +511,7 @@ export default function App() {
         <div style={{ flex: 1, display: "flex", flexDirection: "column", minWidth: 0 }}>
 
           {/* Header */}
-          <div style={{ padding: "12px 18px", borderBottom: `1px solid ${t.border}`, display: "flex", alignItems: "center", justifyContent: "space-between", background: t.header, flexShrink: 0, gap: "10px" }}>
+          <div style={{ padding: "10px 12px", borderBottom: `1px solid ${t.border}`, display: "flex", alignItems: "center", justifyContent: "space-between", background: t.header, flexShrink: 0, gap: "10px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
               <button onClick={() => setSidebar(v => !v)} style={{ background: "none", border: "none", cursor: "pointer", color: t.textDim, padding: "4px", borderRadius: "6px", transition: "all 0.2s", display: "flex", flexShrink: 0 }} onMouseEnter={e => e.currentTarget.style.color = t.accent} onMouseLeave={e => e.currentTarget.style.color = t.textDim}><MenuIcon /></button>
               <div style={{ animation: "spin 14s linear infinite", flexShrink: 0 }}><Logo accent={t.accent} muted={t.textMuted} /></div>
