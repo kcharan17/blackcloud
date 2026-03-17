@@ -498,7 +498,7 @@ export default function App() {
         @keyframes slideUp     { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
         ::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.18);border-radius:4px}
         textarea{resize:none} textarea:focus{outline:none} input:focus{outline:none}
-        @media(max-width:768px){ .shell{border-radius:0 !important;} } @media(max-width:500px){ .status-label{display:none !important;} .icon-gap{gap:4px !important;} }
+        @media(max-width:768px){ .shell{border-radius:0 !important;} } @media(max-width:500px){ .status-label{display:none !important;} .icon-gap{gap:4px !important;} .hide-mobile{display:none !impo
       `}</style>
 
       <div className="shell" style={{ width: "100%", maxWidth: "1400px", height: "100vh", display: "flex", borderRadius: "0", overflow: "hidden", border: `1px solid ${t.border}`, background: t.panel, backdropFilter: "blur(28px)", boxShadow: `0 0 80px ${t.glow}, 0 20px 60px rgba(0,0,0,0.2)`, position: "relative", zIndex: 1, transition: "all 0.4s ease" }}>
@@ -532,7 +532,7 @@ export default function App() {
               <IconBtn onClick={() => setSettings(s => ({ ...s, lightMode: !s.lightMode }))} title={settings.lightMode ? "Dark mode" : "Light mode"} active={settings.lightMode}>
                 {settings.lightMode ? <MoonIcon /> : <SunIcon />}
               </IconBtn>
-              {!isFirstMessage && <IconBtn onClick={copyAllChat} title="Copy entire conversation" active={copyAllDone}><CopyAllIcon /></IconBtn>}
+              {!isFirstMessage && <span className="hide-mobile"><IconBtn onClick={copyAllChat} title="Copy entire conversation" active={copyAtn>}
               {!isFirstMessage && <IconBtn onClick={() => setShowExport(true)} title="Export chat"><ExportIcon /></IconBtn>}
               {!isFirstMessage && <IconBtn onClick={clearChat} title="Clear chat"><ClearIcon /></IconBtn>}
               <IconBtn onClick={() => setShowSettings(true)} title="Settings"><SettingsIcon /></IconBtn>
