@@ -49,14 +49,14 @@ const PERSONALITIES = {
 };
 
 const RESPONSE_LENGTHS = {
-  concise: "STRICT RULE: Always reply in 1-2 sentences maximum. The ONLY exception is if the user explicitly says 'explain in detike 'explain', 'in detail', 'elaborate', 'tell me more', 'how does', 'why does' — give a full detailed answer for that specific message.",
+  concise: "Default to short responses of 1-3 sentences. BUT if the user explicitly asks for detail, explanation, or uses words like 'explain', 'in detail', 'elaborate', 'tell me more', 'how does', 'why does' — give a full detailed answer for that specific message.",
   balanced: "Keep responses clear and complete but not overly long. Match length to the complexity of the question.",
   detailed: "Give thorough, detailed responses with full explanations by default.",
 };
 
 const FONT_SIZES = { small: "13px", medium: "15px", large: "17px" };
 const MAX_CHARS = 2000;
-const GROQ_KEY = import.meta.env.VITE_GROQ_KEY;
+const GROQ_KEY = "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";
 
 const SUGGESTED_PROMPTS = [
   "What can you help me with?",
@@ -484,7 +484,7 @@ export default function App() {
   );
 
   return (
-    <div style={{ minHeight: "100vh", background: t.bg, display: "flex", alignItems: "center", justifyContent: "center", padding: "12px", fontFamily: "'Segoe UI','Helvetica Neue',sans-serif", overflow: "hidden", position: "relative", transition: "background 0.4s ease" }}>
+    <div style={{ width: "100vw", height: "100vh", background: t.bg, display: "flex", alignItems: "stretch", justifyContent: "center", padding: "0", fontFamily: "'Segoe UI','Helvetica Neue',sans-serif", overflow: "hidden", position: "relative", transition: "background 0.4s ease" }}>
       <div style={{ position: "fixed", top: "-15%", left: "-10%", width: "500px", height: "500px", pointerEvents: "none", background: `radial-gradient(circle,${t.glow} 0%,transparent 65%)`, borderRadius: "50%" }} />
       <div style={{ position: "fixed", bottom: "-15%", right: "-10%", width: "500px", height: "500px", pointerEvents: "none", background: `radial-gradient(circle,${t.glow} 0%,transparent 65%)`, borderRadius: "50%" }} />
       <style>{`
@@ -498,10 +498,10 @@ export default function App() {
         @keyframes slideUp     { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
         ::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.18);border-radius:4px}
         textarea{resize:none} textarea:focus{outline:none} input:focus{outline:none}
-        @media(max-width:600px){ .shell{border-radius:12px !important;height:95vh !important;} }
+        @media(max-width:768px){ .shell{border-radius:0 !important;} .sidebar-hide{display:none !important;} }
       `}</style>
 
-      <div className="shell" style={{ width: "100%", maxWidth: "940px", height: "90vh", display: "flex", borderRadius: "20px", overflow: "hidden", border: `1px solid ${t.border}`, background: t.panel, backdropFilter: "blur(28px)", boxShadow: `0 0 80px ${t.glow}, 0 20px 60px rgba(0,0,0,0.2)`, position: "relative", zIndex: 1, transition: "all 0.4s ease" }}>
+      <div className="shell" style={{ width: "100%", maxWidth: "1400px", height: "100vh", display: "flex", borderRadius: "0", overflow: "hidden", border: `1px solid ${t.border}`, background: t.panel, backdropFilter: "blur(28px)", boxShadow: `0 0 80px ${t.glow}, 0 20px 60px rgba(0,0,0,0.2)`, position: "relative", zIndex: 1, transition: "all 0.4s ease" }}>
 
         {showSettings && <SettingsPanel settings={settings} onSave={s => { setSettings(s); setShowSettings(false); }} onClose={() => setShowSettings(false)} />}
         {showExport && <ExportMenu messages={messages} assistantName={settings.assistantName} t={t} onClose={() => setShowExport(false)} />}
