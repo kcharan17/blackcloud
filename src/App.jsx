@@ -162,7 +162,7 @@ function WelcomeScreen({ settings, onPrompt, t }) {
       <div style={{ fontSize: "24px", fontWeight: "700", letterSpacing: "4px", background: t.accentGrad, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", fontFamily: "'Courier New',monospace", marginBottom: "8px", textAlign: "center" }}>
         {settings.assistantName.toUpperCase()}
       </div>
-      <div style={{ fontSize: "13px", color: t.textDim, marginBottom: "32px", textAlign: "center" }}>How can I help you today, {getAddress(settings)}?</div>
+      <div style={{ fontSize: "13px", color: t.textDim, marginBottom: "20px", textAlign: "center" }}>How can I help you today, {getAddress(settings)}?</div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", justifyContent: "center", maxWidth: "440px" }}>
         {SUGGESTED_PROMPTS.map((prompt, i) => (
           <button key={i} onClick={() => onPrompt(prompt)} style={{ padding: "10px 16px", background: t.glow, border: `1px solid ${t.border}`, borderRadius: "20px", color: t.textMuted, cursor: "pointer", fontSize: "13px", fontFamily: "'Segoe UI',sans-serif", transition: "all 0.2s", animation: "fadeUp 0.4s ease forwards", animationDelay: `${i * 0.08}s`, opacity: 0 }}
@@ -184,7 +184,7 @@ function Message({ msg, index, t, fontSize, name }) {
   const copy = () => { navigator.clipboard.writeText(msg.content); setCopied(true); setTimeout(() => setCopied(false), 2000); };
   return (
     <div onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
-      style={{ display: "flex", flexDirection: "column", alignItems: isUser ? "flex-end" : "flex-start", marginBottom: "32px", animation: "fadeUp 0.35s ease forwards", animationDelay: `${Math.min(index, 5) * 0.04}s`, opacity: 0 }}>
+      style={{ display: "flex", flexDirection: "column", alignItems: isUser ? "flex-end" : "flex-start", marginBottom: "20px", animation: "fadeUp 0.35s ease forwards", animationDelay: `${Math.min(index, 5) * 0.04}s`, opacity: 0 }}>
       <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "7px", flexDirection: isUser ? "row-reverse" : "row" }}>
         <div style={{ fontSize: "11px", letterSpacing: "2px", fontFamily: "'Courier New',monospace", fontWeight: "600", color: isUser ? t.textMuted : t.accent }}>{isUser ? "YOU" : name.toUpperCase()}</div>
         {msg.time && <div style={{ fontSize: "10px", color: t.textDim, fontFamily: "'Courier New',monospace" }}>{msg.time}</div>}
@@ -194,7 +194,7 @@ function Message({ msg, index, t, fontSize, name }) {
           {renderMessageContent(msg.content, t)}
         </div>
         {!isUser && (
-          <div style={{ position: "absolute", bottom: "-28px", left: "4px", display: "flex", alignItems: "center", gap: "8px", opacity: hovered ? 1 : 0, transform: hovered ? "translateY(0)" : "translateY(-4px)", transition: "all 0.2s ease", pointerEvents: hovered ? "all" : "none" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "6px", opacity: hovered ? 1 : 0, transform: hovered ? "translateY(0)" : "translateY(-3px)", transition: "all 0.2s ease", height: hovered ? "auto" : "0px", overflow: "hidden" }}>
             <button onClick={copy} style={{ background: "none", border: "none", cursor: "pointer", color: copied ? t.accent : t.textDim, fontSize: "11px", letterSpacing: "1.5px", fontFamily: "'Courier New',monospace", display: "flex", alignItems: "center", gap: "4px", padding: "2px 5px", transition: "color 0.2s" }}>
               <CopyIcon /> {copied ? "COPIED!" : "COPY"}
             </button>
@@ -498,7 +498,7 @@ export default function App() {
         @keyframes slideUp     { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
         ::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.18);border-radius:4px}
         textarea{resize:none} textarea:focus{outline:none} input:focus{outline:none}
-        @media(max-width:768px){ .shell{border-radius:0 !important;} .sidebar-hide{display:none !important;} }
+        @media(max-width:768px){ .shell{border-radius:0 !important;} } @media(max-width:500px){ .status-label{display:none !important;} .icon-gap{gap:4px !important;} }
       `}</style>
 
       <div className="shell" style={{ width: "100%", maxWidth: "1400px", height: "100vh", display: "flex", borderRadius: "0", overflow: "hidden", border: `1px solid ${t.border}`, background: t.panel, backdropFilter: "blur(28px)", boxShadow: `0 0 80px ${t.glow}, 0 20px 60px rgba(0,0,0,0.2)`, position: "relative", zIndex: 1, transition: "all 0.4s ease" }}>
@@ -524,10 +524,10 @@ export default function App() {
                 </div>
               </div>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 }}>
+            <div className="icon-gap" style={{ display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 }}>
               <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: isThinking ? t.accent : t.onlineColor, boxShadow: `0 0 6px ${isThinking ? t.accent : t.onlineColor}`, animation: "pulse 2.5s ease-in-out infinite" }} />
-                <span style={{ fontSize: "9px", color: isThinking ? t.accent : t.onlineColor, letterSpacing: "2px", fontFamily: "'Courier New',monospace", fontWeight: "600" }}>{isThinking ? "THINKING" : "ONLINE"}</span>
+                <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: isThinking ? t.accent : t.onlineColor, boxShadow: `0 0 6px ${isThinking ? t.accent : t.onlineColor}`, animation: "pulse 2.5s ease-in-out infinite", flexShrink: 0 }} />
+                <span className="status-label" style={{ fontSize: "9px", color: isThinking ? t.accent : t.onlineColor, letterSpacing: "2px", fontFamily: "'Courier New',monospace", fontWeight: "600" }}>{isThinking ? "THINKING" : "ONLINE"}</span>
               </div>
               <IconBtn onClick={() => setSettings(s => ({ ...s, lightMode: !s.lightMode }))} title={settings.lightMode ? "Dark mode" : "Light mode"} active={settings.lightMode}>
                 {settings.lightMode ? <MoonIcon /> : <SunIcon />}
