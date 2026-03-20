@@ -532,7 +532,7 @@ export default function App() {
               <IconBtn onClick={() => setSettings(s => ({ ...s, lightMode: !s.lightMode }))} title={settings.lightMode ? "Dark mode" : "Light mode"} active={settings.lightMode}>
                 {settings.lightMode ? <MoonIcon /> : <SunIcon />}
               </IconBtn>
-              {!isFirstMessage && <span className="hide-mobile"><IconBtn onClick={copyAllChat} title="Copy entire conversation" active={copyAtn>}
+              {!isFirstMessage && <IconBtn onClick={copyAllChat} title="Copy entire conversation" active={copyAllDone}><CopyAllIcon /></IconBtn>}
               {!isFirstMessage && <IconBtn onClick={() => setShowExport(true)} title="Export chat"><ExportIcon /></IconBtn>}
               {!isFirstMessage && <IconBtn onClick={clearChat} title="Clear chat"><ClearIcon /></IconBtn>}
               <IconBtn onClick={() => setShowSettings(true)} title="Settings"><SettingsIcon /></IconBtn>
