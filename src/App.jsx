@@ -56,7 +56,7 @@ const RESPONSE_LENGTHS = {
 
 const FONT_SIZES = { small: "13px", medium: "15px", large: "17px" };
 const MAX_CHARS = 2000;
-const GROQ_KEY = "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";
+const GROQ_KEY = import.meta.env.VITE_GROQ_KEY;
 
 const SUGGESTED_PROMPTS = [
   "What can you help me with?",
